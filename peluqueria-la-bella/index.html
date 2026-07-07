@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peluquería La Bella — Cortes con cita online</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <span class="logo">✂️ Peluquería La Bella</span>
+    <nav>
+      <a href="#servicios">Servicios</a>
+      <a href="#galeria">Galería</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn-nav" href="https://wa.me/612345678" target="_blank">WhatsApp</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Tu barbería de confianza en el barrio</h1>
+    <p>Cortes clásicos y modernos, arreglo de barba y afeitado tradicional. Pide cita en 30 segundos, sin llamadas.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#contacto">Pedir cita</a>
+      <a class="btn btn-secondary" href="https://wa.me/612345678" target="_blank">Escribir por WhatsApp</a>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true"></div>
+</section>
+
+<section class="franja">
+  <div>📍 Bilbao</div>
+  <div>🕒 Mar–Sáb 10:00–20:00</div>
+  <div>⭐ 4.9 en Google (127 opiniones)</div>
+</section>
+
+<section id="servicios" class="servicios reveal">
+  <h2>Servicios y precios</h2>
+  <div class="tarjetas">
+    <div class="tarjeta">
+      <h3>Corte clásico</h3>
+      <p class="precio">12€</p>
+      <p>Corte a tijera o máquina, lavado incluido.</p>
+    </div>
+    <div class="tarjeta destacada">
+      <h3>Corte + barba</h3>
+      <p class="precio">18€</p>
+      <p>El más pedido. Corte completo + perfilado de barba.</p>
+    </div>
+    <div class="tarjeta">
+      <h3>Afeitado clásico</h3>
+      <p class="precio">10€</p>
+      <p>Toalla caliente, navaja y acabado con productos premium.</p>
+    </div>
+    <div class="tarjeta">
+      <h3>Corte infantil</h3>
+      <p class="precio">9€</p>
+      <p>Para los más peques, con paciencia y sin llantos.</p>
+    </div>
+  </div>
+</section>
+
+<section id="galeria" class="galeria reveal">
+  <h2>Nuestro trabajo</h2>
+  <div class="grid-galeria">
+    <div class="foto foto-1"></div>
+    <div class="foto foto-2"></div>
+    <div class="foto foto-3"></div>
+    <div class="foto foto-4"></div>
+    <div class="foto foto-5"></div>
+    <div class="foto foto-6"></div>
+  </div>
+  <p class="nota-galeria">* Espacio reservado para fotos reales del local y de trabajos — se sustituyen el día de la entrega.</p>
+</section>
+
+<section id="opiniones" class="opiniones reveal">
+  <h2>Lo que dicen los clientes</h2>
+  <div class="tarjetas">
+    <div class="opinion">
+      <p>"Buen ambiente y trato cercano. El corte de barba es el mejor de la zona."</p>
+      <span>— Javier R. ⭐⭐⭐⭐⭐</span>
+    </div>
+    <div class="opinion">
+      <p>"Pedir cita por WhatsApp es súper cómodo, nunca hay sorpresas de espera."</p>
+      <span>— Marcos T. ⭐⭐⭐⭐⭐</span>
+    </div>
+    <div class="opinion">
+      <p>"Llevo a mi hijo desde hace un año, siempre sale contento."</p>
+      <span>— Laura G. ⭐⭐⭐⭐⭐</span>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="contacto reveal">
+  <h2>Reserva tu cita</h2>
+  <p>Elige una hora libre y confirma con tu nombre y teléfono — sin llamadas, sin esperas.</p>
+  <div id="reservas-app">
+    <p id="reservas-cargando">Cargando horas disponibles…</p>
+    <div id="reservas-slots" class="slots-grid" hidden></div>
+    <form id="reservas-form" class="form-cita" hidden>
+      <p id="reservas-elegido" class="slot-elegido"></p>
+      <input type="text" id="reservas-nombre" placeholder="Tu nombre" required>
+      <input type="tel" id="reservas-telefono" placeholder="Tu teléfono" required>
+      <button class="btn btn-primary" type="submit">Confirmar cita</button>
+      <button type="button" class="btn btn-secondary" id="reservas-cancelar">Elegir otra hora</button>
+    </form>
+    <p id="reservas-mensaje" class="reservas-mensaje" hidden></p>
+  </div>
+  <div class="mapa-placeholder">Mapa de ubicación (Google Maps embebido en la entrega final)</div>
+</section>
+
+<footer class="footer">
+  <p>Peluquería La Bella · Bilbao · 612345678 · Mar–Sáb 10:00–20:00</p>
+  </footer>
+
+<script>
+// Aparición al hacer scroll
+const obs = new IntersectionObserver((entradas) => {
+  entradas.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Reservas: sistema propio (servidor_citas.py, puerto 8766). SLUG identifica
+// el negocio; Leo/el constructor la sustituye por el slug real de cada cliente.
+const SLUG = "peluqueria-la-bella";
+const API_CITAS = "http://127.0.0.1:8766";
+const diaSemana = ['dom','lun','mar','mié','jue','vie','sáb'];
+
+function formatearFecha(iso) {
+  const [a, m, d] = iso.split('-').map(Number);
+  const fecha = new Date(a, m - 1, d);
+  return `${diaSemana[fecha.getDay()]} ${d}/${m}`;
+}
+
+let slotElegido = null;
+
+async function cargarSlots() {
+  const cargando = document.getElementById('reservas-cargando');
+  const cont = document.getElementById('reservas-slots');
+  try {
+    const r = await fetch(`${API_CITAS}/api/slots?negocio=${SLUG}`);
+    const datos = await r.json();
+    cargando.hidden = true;
+    if (!datos.slots || datos.slots.length === 0) {
+      cargando.hidden = false;
+      cargando.textContent = 'No hay horas libres ahora mismo — escríbenos por WhatsApp.';
+      return;
+    }
+    cont.hidden = false;
+    cont.innerHTML = datos.slots.map(s =>
+      `<button class="slot-btn" data-fecha="${s.fecha}" data-hora="${s.hora}">${formatearFecha(s.fecha)} · ${s.hora}</button>`
+    ).join('');
+    cont.querySelectorAll('.slot-btn').forEach(b => b.addEventListener('click', () => elegirSlot(b)));
+  } catch (e) {
+    cargando.textContent = 'No se pudo conectar con el sistema de citas — escríbenos por WhatsApp mientras tanto.';
+  }
+}
+
+function elegirSlot(boton) {
+  slotElegido = { fecha: boton.dataset.fecha, hora: boton.dataset.hora };
+  document.getElementById('reservas-slots').hidden = true;
+  document.getElementById('reservas-form').hidden = false;
+  document.getElementById('reservas-elegido').textContent =
+    `Hora elegida: ${formatearFecha(slotElegido.fecha)} · ${slotElegido.hora}`;
+}
+
+document.getElementById('reservas-cancelar').addEventListener('click', () => {
+  document.getElementById('reservas-form').hidden = true;
+  document.getElementById('reservas-slots').hidden = false;
+});
+
+document.getElementById('reservas-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const nombre = document.getElementById('reservas-nombre').value;
+  const telefono = document.getElementById('reservas-telefono').value;
+  const msg = document.getElementById('reservas-mensaje');
+  try {
+    const r = await fetch(`${API_CITAS}/api/reservar`, {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ negocio: SLUG, ...slotElegido, nombre, telefono })
+    });
+    const datos = await r.json();
+    document.getElementById('reservas-form').hidden = true;
+    msg.hidden = false;
+    if (r.ok) {
+      msg.textContent = `¡Cita confirmada para ${formatearFecha(slotElegido.fecha)} a las ${slotElegido.hora}!`;
+      msg.className = 'reservas-mensaje ok';
+    } else {
+      msg.textContent = datos.error || 'Esa hora ya no está libre, recarga la página y elige otra.';
+      msg.className = 'reservas-mensaje error';
+    }
+  } catch (e) {
+    msg.hidden = false;
+    msg.textContent = 'No se pudo conectar con el sistema de citas — escríbenos por WhatsApp.';
+    msg.className = 'reservas-mensaje error';
+  }
+});
+
+cargarSlots();
+</script>
+
+</body>
+</html>

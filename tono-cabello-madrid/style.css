@@ -1,0 +1,207 @@
+:root {
+  --negro: #1a1a1a;
+  --dorado: #c9a24b;
+  --dorado-claro: #e8d5a3;
+  --crema: #f7f3ec;
+  --gris: #6b6b6b;
+  --radio: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--negro);
+  background: var(--crema);
+  line-height: 1.5;
+}
+
+h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; }
+
+.btn {
+  display: inline-block;
+  padding: 12px 26px;
+  border-radius: var(--radio);
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+
+.btn-primary { background: var(--dorado); color: var(--negro); }
+.btn-primary:hover { box-shadow: 0 6px 16px rgba(201,162,75,.4); }
+
+.btn-secondary { background: transparent; color: var(--crema); border: 2px solid var(--crema); }
+.btn-secondary:hover { background: rgba(255,255,255,.1); }
+
+.btn-nav { background: #25d366; color: white; padding: 8px 18px; }
+
+/* NAV */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--negro);
+  border-bottom: 1px solid #333;
+}
+.nav-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px;
+}
+.logo { color: var(--dorado); font-weight: 700; font-size: 1.2rem; }
+.nav nav { display: flex; gap: 24px; }
+.nav nav a { color: var(--crema); text-decoration: none; font-size: .95rem; }
+.nav nav a:hover { color: var(--dorado); }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  color: var(--crema);
+  display: flex; align-items: center; gap: 40px;
+  padding: 80px 24px;
+  max-width: 1100px; margin: 0 auto;
+  flex-wrap: wrap;
+}
+.hero-text { flex: 1 1 420px; }
+.hero h1 { font-size: 2.6rem; margin-bottom: 18px; color: white; }
+.hero p { font-size: 1.1rem; color: #cfcfcf; margin-bottom: 28px; max-width: 480px; }
+.hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.hero-visual {
+  flex: 1 1 320px; min-height: 280px; border-radius: 16px;
+  background: linear-gradient(120deg, #2a2a2a, #3a2f1a, #2a2a2a, #1a1a1a);
+  background-size: 300% 300%;
+  animation: brillo-dorado 8s ease infinite;
+  border: 2px solid var(--dorado);
+  position: relative;
+  overflow: hidden;
+}
+.hero-visual::after {
+  content: '✂️';
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem; opacity: .6;
+  animation: flotar 4s ease-in-out infinite;
+}
+@keyframes brillo-dorado {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes flotar {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-14px) rotate(4deg); }
+}
+
+/* Aparición al hacer scroll */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal .tarjeta, .reveal .opinion { transition: transform .25s ease, box-shadow .25s ease; }
+.reveal .tarjeta:hover, .reveal .opinion:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,.1); }
+
+/* FRANJA INFO */
+.franja {
+  background: var(--dorado);
+  color: var(--negro);
+  display: flex; justify-content: center; gap: 48px;
+  padding: 14px 24px; font-weight: 600; font-size: .95rem;
+  flex-wrap: wrap; text-align: center;
+}
+
+/* SECCIONES */
+section { padding: 64px 24px; max-width: 1100px; margin: 0 auto; }
+section h2 { text-align: center; font-size: 2rem; margin-bottom: 40px; }
+
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+
+.tarjeta {
+  background: white; border-radius: var(--radio); padding: 28px 22px;
+  text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,.06);
+  border: 1px solid #eee;
+}
+.tarjeta.destacada { border: 2px solid var(--dorado); transform: scale(1.03); }
+.tarjeta h3 { margin-bottom: 8px; }
+.tarjeta .precio { font-size: 1.8rem; font-weight: 700; color: var(--dorado); margin: 8px 0; }
+.tarjeta p:last-child { color: var(--gris); font-size: .92rem; }
+
+/* GALERIA — disposición de mosaico (masonry): alturas variadas en vez de
+   cuadrícula uniforme, patrón visto en barberías reales que funcionan bien
+   (oficina/informes/web/2026-07-07-133146-iris.md). */
+.grid-galeria { columns: 3 180px; column-gap: 14px; }
+.foto {
+  border-radius: var(--radio);
+  background: linear-gradient(135deg, var(--dorado-claro), var(--dorado));
+  opacity: .85;
+  width: 100%;
+  break-inside: avoid;
+  margin-bottom: 14px;
+}
+.foto-1 { background: linear-gradient(135deg, #d8c39a, #c9a24b); height: 220px; }
+.foto-2 { background: linear-gradient(135deg, #b8b8b8, #6b6b6b); height: 160px; }
+.foto-3 { background: linear-gradient(135deg, #e8d5a3, #a67c3d); height: 180px; }
+.foto-4 { background: linear-gradient(135deg, #3a3a3a, #1a1a1a); height: 240px; }
+.foto-5 { background: linear-gradient(135deg, #c9a24b, #7a5c22); height: 200px; }
+.foto-6 { background: linear-gradient(135deg, #6b6b6b, #2a2a2a); height: 150px; }
+.nota-galeria { text-align: center; color: var(--gris); font-size: .85rem; margin-top: 16px; font-style: italic; }
+
+/* OPINIONES */
+.opiniones { background: white; }
+.opinion {
+  background: var(--crema); border-radius: var(--radio); padding: 24px;
+}
+.opinion p { font-style: italic; margin-bottom: 12px; }
+.opinion span { font-weight: 600; color: var(--gris); font-size: .9rem; }
+
+/* CONTACTO */
+.contacto { text-align: center; }
+.contacto p { color: var(--gris); margin-bottom: 28px; }
+.form-cita {
+  display: grid; gap: 14px; max-width: 420px; margin: 0 auto 28px;
+  text-align: left;
+}
+.form-cita input, .form-cita select {
+  padding: 12px 14px; border-radius: var(--radio); border: 1px solid #ccc;
+  font-size: 1rem; font-family: inherit;
+}
+.form-cita button { justify-self: center; margin-top: 6px; border: none; cursor: pointer; }
+
+/* El atributo [hidden] pierde contra reglas de autor con la misma
+   especificidad (display: grid de .form-cita, aquí abajo) porque el CSS del
+   autor siempre gana al del navegador — sin este !important el formulario/los
+   slots se verían aunque tuvieran el atributo "hidden" puesto por JS. */
+[hidden] { display: none !important; }
+
+/* RESERVAS (sistema propio de citas) */
+.slots-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px; max-width: 700px; margin: 0 auto 24px;
+}
+.slot-btn {
+  padding: 12px 10px; border-radius: var(--radio); border: 1px solid var(--dorado);
+  background: white; color: var(--negro); font-weight: 600; cursor: pointer;
+  transition: background .15s ease, transform .15s ease;
+}
+.slot-btn:hover { background: var(--dorado); transform: translateY(-2px); }
+.slot-elegido { font-weight: 600; margin-bottom: 4px; }
+.reservas-mensaje { font-weight: 600; padding: 14px; border-radius: var(--radio); max-width: 420px; margin: 0 auto 24px; }
+.reservas-mensaje.ok { background: #e3f7e9; color: #1e7b3c; }
+.reservas-mensaje.error { background: #fdeaea; color: #b3261e; }
+
+.mapa-placeholder {
+  max-width: 600px; margin: 0 auto; padding: 50px 20px;
+  background: #e5e0d5; border-radius: var(--radio); color: var(--gris);
+  border: 1px dashed #b8ae98;
+}
+
+/* FOOTER */
+.footer {
+  background: var(--negro); color: #aaa; text-align: center;
+  padding: 28px 24px; font-size: .88rem;
+}
+.footer p { margin-bottom: 6px; }
+.footer-demo { color: var(--dorado); }
+
+@media (max-width: 640px) {
+  .nav nav { display: none; }
+  .hero { padding: 56px 20px; }
+  .hero h1 { font-size: 2rem; }
+}
