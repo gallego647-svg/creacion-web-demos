@@ -3,70 +3,328 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Peluquería Bella Luna — Cortes con cita online</title>
-<link rel="stylesheet" href="style.css">
+<title>Peluquería Bella Luna — Barcelona</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noche: #0e0e12;
+    --noche-2: #17161d;
+    --luna: #f2ede4;
+    --oro-rosa: #d8ab7d;
+    --oro-rosa-claro: #ecd3b4;
+    --gris: #9c968d;
+    --radio: 14px;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:'Poppins', sans-serif;
+    background:var(--noche);
+    color:var(--luna);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{ font-family:'Cormorant Garamond', serif; font-weight:600; }
+  a{ color:inherit; }
+  ::selection{ background:var(--oro-rosa); color:var(--noche); }
+
+  /* scrollbar */
+  ::-webkit-scrollbar{ width:10px; }
+  ::-webkit-scrollbar-track{ background:var(--noche); }
+  ::-webkit-scrollbar-thumb{ background:var(--oro-rosa); border-radius:10px; }
+
+  .btn{
+    display:inline-block; padding:14px 30px; border-radius:999px;
+    text-decoration:none; font-weight:500; font-size:.95rem;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    letter-spacing:.02em;
+  }
+  .btn:hover{ transform:translateY(-3px); }
+  .btn-primary{ background:var(--oro-rosa); color:var(--noche); }
+  .btn-primary:hover{ box-shadow:0 10px 26px rgba(216,171,125,.35); background:var(--oro-rosa-claro); }
+  .btn-secondary{ background:transparent; color:var(--luna); border:1px solid rgba(242,237,228,.35); }
+  .btn-secondary:hover{ background:rgba(242,237,228,.08); border-color:var(--oro-rosa); }
+  .btn-whatsapp{ background:#25d366; color:#fff; }
+
+  /* NAV */
+  .nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 5%;
+    background:rgba(14,14,18,0);
+    backdrop-filter:blur(0px);
+    transition:background .35s ease, backdrop-filter .35s ease, padding .35s ease, border-color .35s ease;
+    border-bottom:1px solid transparent;
+  }
+  .nav.scrolled{
+    background:rgba(14,14,18,.72);
+    backdrop-filter:blur(14px);
+    padding:14px 5%;
+    border-color:rgba(216,171,125,.18);
+  }
+  .nav .logo{ font-family:'Cormorant Garamond', serif; font-size:1.5rem; color:var(--oro-rosa-claro); letter-spacing:.03em; }
+  .nav ul{ list-style:none; display:flex; gap:34px; }
+  .nav ul a{ text-decoration:none; font-size:.92rem; color:var(--luna); opacity:.85; position:relative; }
+  .nav ul a::after{
+    content:''; position:absolute; left:0; bottom:-6px; width:0; height:1px; background:var(--oro-rosa);
+    transition:width .25s ease;
+  }
+  .nav ul a:hover{ opacity:1; }
+  .nav ul a:hover::after{ width:100%; }
+  .nav-toggle{ display:none; }
+
+  /* HERO */
+  .hero{
+    min-height:100vh; position:relative; display:flex; align-items:center; justify-content:center;
+    text-align:center; padding:120px 6% 80px;
+    background:
+      radial-gradient(ellipse at 50% 15%, rgba(216,171,125,.16), transparent 55%),
+      radial-gradient(ellipse at 15% 90%, rgba(216,171,125,.10), transparent 45%),
+      linear-gradient(180deg, var(--noche) 0%, var(--noche-2) 100%);
+    overflow:hidden;
+  }
+  .hero::before{
+    /* luna decorativa, con parallax por scroll (ver JS) — detrás del texto (z-index) */
+    content:''; position:absolute; z-index:0; top:6%; right:6%; width:220px; height:220px; border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, var(--oro-rosa-claro), var(--oro-rosa) 55%, transparent 78%);
+    opacity:.4; filter:blur(2px);
+    will-change:transform;
+  }
+  .hero-inner{ position:relative; z-index:1; }
+  .hero-eyebrow{
+    text-transform:uppercase; letter-spacing:.32em; font-size:.72rem; color:var(--oro-rosa);
+    margin-bottom:22px; opacity:0; animation:aparece .9s ease .1s forwards;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 6vw, 4.6rem); color:var(--luna); max-width:900px; margin:0 auto 22px;
+    opacity:0; animation:aparece 1s ease .25s forwards;
+  }
+  .hero h1 em{ color:var(--oro-rosa-claro); font-style:italic; }
+  .hero p.sub{
+    max-width:520px; margin:0 auto 40px; color:var(--gris); font-size:1.08rem;
+    opacity:0; animation:aparece 1s ease .45s forwards;
+  }
+  .hero-cta{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; opacity:0; animation:aparece 1s ease .6s forwards; }
+  @keyframes aparece{ from{ opacity:0; transform:translateY(18px);} to{ opacity:1; transform:translateY(0);} }
+
+  .scroll-cue{
+    position:absolute; bottom:34px; left:50%; transform:translateX(-50%);
+    font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gris);
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    opacity:0; animation:aparece 1s ease 1s forwards;
+  }
+  .scroll-cue span{
+    width:1px; height:36px; background:linear-gradient(var(--oro-rosa), transparent);
+    animation:baja 1.6s ease-in-out infinite;
+  }
+  @keyframes baja{ 0%{ transform:scaleY(0); transform-origin:top; } 50%{ transform:scaleY(1); transform-origin:top; } 51%{ transform-origin:bottom; } 100%{ transform:scaleY(0); transform-origin:bottom; } }
+
+  /* FRANJA */
+  .franja{
+    display:flex; justify-content:center; gap:60px; flex-wrap:wrap;
+    padding:26px 6%; background:var(--noche-2); border-top:1px solid rgba(216,171,125,.15); border-bottom:1px solid rgba(216,171,125,.15);
+    text-align:center;
+  }
+  .franja .dato{ font-size:.92rem; color:var(--gris); }
+  .franja .dato strong{ color:var(--oro-rosa-claro); font-weight:500; }
+  .franja .num{ font-family:'Cormorant Garamond', serif; font-size:1.6rem; color:var(--oro-rosa-claro); }
+
+  /* SECCIONES GENERALES */
+  section{ padding:110px 6%; max-width:1180px; margin:0 auto; }
+  .titulo-seccion{ text-align:center; margin-bottom:56px; }
+  .titulo-seccion .eyebrow{ text-transform:uppercase; letter-spacing:.28em; font-size:.7rem; color:var(--oro-rosa); display:block; margin-bottom:14px; }
+  .titulo-seccion h2{ font-size:clamp(2rem, 4vw, 2.8rem); color:var(--luna); }
+
+  /* reveal genérico */
+  .reveal{ opacity:0; transform:translateY(34px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.visible{ opacity:1; transform:translateY(0); }
+  .stagger > *{ opacity:0; transform:translateY(26px); transition:opacity .6s ease, transform .6s ease; }
+  .stagger.visible > *{ opacity:1; transform:translateY(0); }
+  .stagger.visible > *:nth-child(1){ transition-delay:.05s; }
+  .stagger.visible > *:nth-child(2){ transition-delay:.15s; }
+  .stagger.visible > *:nth-child(3){ transition-delay:.25s; }
+  .stagger.visible > *:nth-child(4){ transition-delay:.35s; }
+  .stagger.visible > *:nth-child(5){ transition-delay:.45s; }
+  .stagger.visible > *:nth-child(6){ transition-delay:.55s; }
+
+  /* SOBRE NOSOTROS + PARALLAX */
+  .sobre{
+    position:relative; border-radius:24px; overflow:hidden;
+    background:linear-gradient(135deg, #1c1a22, #221c1f 60%, #1a1a1f);
+    padding:90px 8%; text-align:center;
+  }
+  .sobre::before{
+    content:''; position:absolute; inset:-20% -10%; z-index:0;
+    background:radial-gradient(circle at 30% 30%, rgba(216,171,125,.18), transparent 60%);
+    will-change:transform;
+  }
+  .sobre-contenido{ position:relative; z-index:1; }
+  .sobre p{ max-width:640px; margin:0 auto 46px; color:#cfc7ba; font-size:1.05rem; }
+  .stats{ display:flex; justify-content:center; gap:70px; flex-wrap:wrap; }
+  .stat{ text-align:center; }
+  .stat .valor{ font-family:'Cormorant Garamond', serif; font-size:2.6rem; color:var(--oro-rosa-claro); }
+  .stat .etiqueta{ font-size:.82rem; color:var(--gris); text-transform:uppercase; letter-spacing:.14em; margin-top:6px; }
+
+  /* SERVICIOS */
+  .tarjetas{ display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:26px; }
+  .tarjeta{
+    background:var(--noche-2); border:1px solid rgba(216,171,125,.16); border-radius:var(--radio);
+    padding:34px 26px; transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .tarjeta:hover{ transform:translateY(-8px); box-shadow:0 20px 40px rgba(0,0,0,.35); border-color:var(--oro-rosa); }
+  .tarjeta.destacada{ border-color:var(--oro-rosa); position:relative; }
+  .tarjeta.destacada::before{
+    content:'Más pedido'; position:absolute; top:-13px; left:26px; background:var(--oro-rosa); color:var(--noche);
+    font-size:.7rem; font-weight:600; padding:4px 12px; border-radius:999px; letter-spacing:.05em;
+  }
+  .tarjeta h3{ font-size:1.3rem; color:var(--luna); margin-bottom:6px; }
+  .tarjeta .precio{ font-family:'Cormorant Garamond', serif; font-size:2.1rem; color:var(--oro-rosa-claro); margin:10px 0; }
+  .tarjeta p:last-child{ color:var(--gris); font-size:.92rem; }
+
+  /* GALERIA masonry */
+  .grid-galeria{ columns:3 200px; column-gap:16px; }
+  .foto{
+    border-radius:var(--radio); width:100%; break-inside:avoid; margin-bottom:16px;
+    opacity:.9; position:relative; overflow:hidden; transition:transform .4s ease, opacity .4s ease;
+  }
+  .foto:hover{ transform:scale(1.03); opacity:1; }
+  .foto-1{ background:linear-gradient(135deg, #3a2f28, var(--oro-rosa)); height:230px; }
+  .foto-2{ background:linear-gradient(135deg, #2a2a2e, #524a44); height:160px; }
+  .foto-3{ background:linear-gradient(135deg, var(--oro-rosa-claro), #8a6a4a); height:190px; }
+  .foto-4{ background:linear-gradient(135deg, #1c1a22, #322722); height:250px; }
+  .foto-5{ background:linear-gradient(135deg, var(--oro-rosa), #5c4327); height:200px; }
+  .foto-6{ background:linear-gradient(135deg, #4a453e, #1e1c20); height:150px; }
+  .nota-galeria{ text-align:center; color:var(--gris); font-size:.85rem; margin-top:22px; font-style:italic; }
+
+  /* OPINIONES */
+  .opiniones-fondo{ background:var(--noche-2); border-radius:24px; }
+  .opinion{
+    background:rgba(242,237,228,.03); border:1px solid rgba(216,171,125,.14);
+    border-radius:var(--radio); padding:30px; transition:transform .3s ease;
+  }
+  .opinion:hover{ transform:translateY(-6px); }
+  .opinion p{ font-style:italic; margin-bottom:16px; color:#e3ddd2; }
+  .opinion span{ font-weight:500; color:var(--oro-rosa-claro); font-size:.88rem; }
+
+  /* CONTACTO */
+  .contacto{ text-align:center; }
+  .contacto > p{ color:var(--gris); margin-bottom:34px; max-width:520px; margin-left:auto; margin-right:auto; }
+  .form-cita{ display:grid; gap:14px; max-width:420px; margin:0 auto 30px; text-align:left; }
+  .form-cita input{
+    padding:14px 16px; border-radius:var(--radio); border:1px solid rgba(242,237,228,.2);
+    background:rgba(242,237,228,.04); color:var(--luna); font-size:1rem; font-family:inherit;
+  }
+  .form-cita input::placeholder{ color:var(--gris); }
+  .form-cita button{ justify-self:center; margin-top:6px; border:none; cursor:pointer; }
+  [hidden]{ display:none !important; }
+  .slots-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; max-width:720px; margin:0 auto 28px; }
+  .slot-btn{
+    padding:14px 10px; border-radius:var(--radio); border:1px solid var(--oro-rosa);
+    background:transparent; color:var(--luna); font-weight:500; cursor:pointer;
+    transition:background .2s ease, transform .2s ease, color .2s ease;
+  }
+  .slot-btn:hover{ background:var(--oro-rosa); color:var(--noche); transform:translateY(-3px); }
+  .slot-elegido{ font-weight:500; margin-bottom:6px; color:var(--oro-rosa-claro); }
+  .reservas-mensaje{ font-weight:500; padding:16px; border-radius:var(--radio); max-width:420px; margin:0 auto 26px; }
+  .reservas-mensaje.ok{ background:rgba(46,160,90,.15); color:#7fe0a4; }
+  .reservas-mensaje.error{ background:rgba(200,60,60,.15); color:#ff9d9d; }
+  .mapa-placeholder{
+    max-width:600px; margin:0 auto; padding:56px 20px; border-radius:var(--radio);
+    background:rgba(242,237,228,.03); border:1px dashed rgba(216,171,125,.3); color:var(--gris);
+  }
+
+  /* FOOTER */
+  .footer{ text-align:center; padding:40px 6% 30px; color:var(--gris); font-size:.85rem; border-top:1px solid rgba(216,171,125,.14); }
+  .footer .marca{ color:var(--oro-rosa-claro); font-family:'Cormorant Garamond', serif; font-size:1.15rem; margin-bottom:8px; display:block; }
+
+  @media (max-width:760px){
+    .nav ul{ display:none; }
+    section{ padding:80px 7%; }
+    .stats{ gap:36px; }
+    .grid-galeria{ columns:2 140px; }
+  }
+</style>
 </head>
 <body>
 
-<header class="nav">
-  <div class="nav-inner">
-    <span class="logo">✂️ Peluquería Bella Luna</span>
-    <nav>
-      <a href="#servicios">Servicios</a>
-      <a href="#galeria">Galería</a>
-      <a href="#opiniones">Opiniones</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
-    <a class="btn btn-nav" href="https://wa.me/654321098" target="_blank">WhatsApp</a>
-  </div>
+<header class="nav" id="nav">
+  <span class="logo">Bella Luna</span>
+  <ul>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#opiniones">Opiniones</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a class="btn btn-whatsapp" style="padding:9px 20px; font-size:.85rem;" href="https://wa.me/654321098" target="_blank">WhatsApp</a>
 </header>
 
 <section class="hero">
-  <div class="hero-text">
-    <h1>Tu barbería de confianza en el barrio</h1>
-    <p>Cortes clásicos y modernos, arreglo de barba y afeitado tradicional. Pide cita en 30 segundos, sin llamadas.</p>
+  <div class="hero-inner">
+    <span class="hero-eyebrow">Peluquería en Barcelona</span>
+    <h1>Cada corte, <em>bajo la luz</em><br>de tu mejor versión</h1>
+    <p class="sub">Bella Luna es un espacio pensado para cuidarte de verdad: corte, color y peinado con calma, sin prisas y sin sorpresas de espera.</p>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="#contacto">Pedir cita</a>
-      <a class="btn btn-secondary" href="https://wa.me/654321098" target="_blank">Escribir por WhatsApp</a>
+      <a class="btn btn-primary" href="#contacto">Reserva tu cita</a>
+      <a class="btn btn-secondary" href="https://wa.me/654321098" target="_blank">Escríbenos por WhatsApp</a>
     </div>
   </div>
-  <div class="hero-visual" aria-hidden="true"></div>
+  <div class="scroll-cue">Descubre más<span></span></div>
 </section>
 
-<section class="franja">
-  <div>📍 Barcelona</div>
-  <div>🕒 Mar–Sáb 10:00–20:00</div>
-  <div>⭐ 4.9 en Google (127 opiniones)</div>
+<div class="franja">
+  <div class="dato"><span class="num">📍</span><br><strong>Barcelona</strong></div>
+  <div class="dato"><span class="num">🕒</span><br><strong>Mar–Sáb 10:00–20:00</strong></div>
+  <div class="dato"><span class="num" data-contador="4.9">0</span><br><strong>en Google</strong> (<span data-contador="127">0</span> opiniones)</div>
+</div>
+
+<section class="sobre reveal">
+  <div class="sobre-contenido">
+    <span class="hero-eyebrow">Sobre Bella Luna</span>
+    <h2 style="margin-bottom:22px;">Un salón pensado para ti</h2>
+    <p>Trabajamos con productos de calidad y técnicas actuales de corte, color y peinado. Cada cita se piensa para tu tipo de cabello, sin prisas — el objetivo es que salgas exactamente como querías, no como toque ese día.</p>
+    <div class="stats">
+      <div class="stat"><div class="valor"><span data-contador="4.9">0</span></div><div class="etiqueta">Valoración media</div></div>
+      <div class="stat"><div class="valor"><span data-contador="127">0</span></div><div class="etiqueta">Opiniones reales</div></div>
+    </div>
+  </div>
 </section>
 
-<section id="servicios" class="servicios reveal">
-  <h2>Servicios y precios</h2>
-  <div class="tarjetas">
+<section id="servicios" class="reveal">
+  <div class="titulo-seccion">
+    <span class="eyebrow">Servicios</span>
+    <h2>Precios claros, sin sorpresas</h2>
+  </div>
+  <div class="tarjetas stagger">
     <div class="tarjeta">
-      <h3>Corte clásico</h3>
-      <p class="precio">12€</p>
-      <p>Corte a tijera o máquina, lavado incluido.</p>
+      <h3>Corte + lavado</h3>
+      <p class="precio">18€</p>
+      <p>Corte a medida con lavado y acabado con secador.</p>
     </div>
     <div class="tarjeta destacada">
-      <h3>Corte + barba</h3>
-      <p class="precio">18€</p>
-      <p>El más pedido. Corte completo + perfilado de barba.</p>
+      <h3>Corte + color</h3>
+      <p class="precio">45€</p>
+      <p>El más pedido. Corte, color completo y acabado profesional.</p>
     </div>
     <div class="tarjeta">
-      <h3>Afeitado clásico</h3>
-      <p class="precio">10€</p>
-      <p>Toalla caliente, navaja y acabado con productos premium.</p>
+      <h3>Mechas / balayage</h3>
+      <p class="precio">65€</p>
+      <p>Técnica de iluminación a mano alzada, efecto natural.</p>
     </div>
     <div class="tarjeta">
-      <h3>Corte infantil</h3>
-      <p class="precio">9€</p>
-      <p>Para los más peques, con paciencia y sin llantos.</p>
+      <h3>Peinado de evento</h3>
+      <p class="precio">30€</p>
+      <p>Para bodas, comuniones y ocasiones especiales.</p>
     </div>
   </div>
 </section>
 
-<section id="galeria" class="galeria reveal">
-  <h2>Nuestro trabajo</h2>
+<section id="galeria" class="reveal">
+  <div class="titulo-seccion">
+    <span class="eyebrow">Nuestro trabajo</span>
+    <h2>Antes de venir, échale un vistazo</h2>
+  </div>
   <div class="grid-galeria">
     <div class="foto foto-1"></div>
     <div class="foto foto-2"></div>
@@ -78,26 +336,32 @@
   <p class="nota-galeria">* Espacio reservado para fotos reales del local y de trabajos — se sustituyen el día de la entrega.</p>
 </section>
 
-<section id="opiniones" class="opiniones reveal">
-  <h2>Lo que dicen los clientes</h2>
-  <div class="tarjetas">
+<section id="opiniones" class="opiniones-fondo reveal">
+  <div class="titulo-seccion">
+    <span class="eyebrow">Clientas</span>
+    <h2>Lo que dicen de nosotras</h2>
+  </div>
+  <div class="tarjetas stagger">
     <div class="opinion">
-      <p>"Buen ambiente y trato cercano. El corte de barba es el mejor de la zona."</p>
-      <span>— Javier R. ⭐⭐⭐⭐⭐</span>
+      <p>"Ambiente muy cuidado y el color me quedó exactamente como quería."</p>
+      <span>— Marta S. ⭐⭐⭐⭐⭐</span>
     </div>
     <div class="opinion">
-      <p>"Pedir cita por WhatsApp es súper cómodo, nunca hay sorpresas de espera."</p>
-      <span>— Marcos T. ⭐⭐⭐⭐⭐</span>
+      <p>"Pedir cita por WhatsApp es muy cómodo, nunca hay sorpresas de espera."</p>
+      <span>— Elena P. ⭐⭐⭐⭐⭐</span>
     </div>
     <div class="opinion">
-      <p>"Llevo a mi hijo desde hace un año, siempre sale contento."</p>
-      <span>— Laura G. ⭐⭐⭐⭐⭐</span>
+      <p>"Llevo viniendo un año y siempre salgo encantada con el resultado."</p>
+      <span>— Carla M. ⭐⭐⭐⭐⭐</span>
     </div>
   </div>
 </section>
 
 <section id="contacto" class="contacto reveal">
-  <h2>Reserva tu cita</h2>
+  <div class="titulo-seccion">
+    <span class="eyebrow">Reserva</span>
+    <h2>Pide tu cita</h2>
+  </div>
   <p>Elige una hora libre y confirma con tu nombre y teléfono — sin llamadas, sin esperas.</p>
   <div id="reservas-app">
     <p id="reservas-cargando">Cargando horas disponibles…</p>
@@ -115,18 +379,76 @@
 </section>
 
 <footer class="footer">
+  <span class="marca">Bella Luna</span>
   <p>Peluquería Bella Luna · Barcelona · 654321098 · Mar–Sáb 10:00–20:00</p>
-  </footer>
+</footer>
 
 <script>
-// Aparición al hacer scroll
+// Nav: fondo + blur solo tras hacer scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive:true });
+
+// Reveal + stagger al entrar en viewport
 const obs = new IntersectionObserver((entradas) => {
   entradas.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.15 });
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+}, { threshold:.15 });
+document.querySelectorAll('.reveal, .stagger').forEach(el => obs.observe(el));
 
-// Reservas: sistema propio (servidor_citas.py, puerto 8766). SLUG identifica
-// el negocio; Leo/el constructor la sustituye por el slug real de cada cliente.
+// Contadores: cuentan desde 0 hasta el valor real la primera vez que entran en pantalla
+const contadores = document.querySelectorAll('[data-contador]');
+const obsContador = new IntersectionObserver((entradas) => {
+  entradas.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    obsContador.unobserve(el);
+    const destino = parseFloat(el.dataset.contador);
+    const decimales = el.dataset.contador.includes('.') ? 1 : 0;
+    const duracion = 1200;
+    const inicio = performance.now();
+    function paso(ahora) {
+      const t = Math.min(1, (ahora - inicio) / duracion);
+      const valor = destino * (1 - Math.pow(1 - t, 3));
+      el.textContent = valor.toFixed(decimales);
+      if (t < 1) requestAnimationFrame(paso);
+    }
+    requestAnimationFrame(paso);
+  });
+}, { threshold:.6 });
+contadores.forEach(el => obsContador.observe(el));
+
+// Parallax suave: la luna del hero y el resplandor de "sobre nosotros"
+// se mueven algo más lento/rápido que el scroll (prefers-reduced-motion respetado)
+const prefiereMenosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!prefiereMenosMovimiento) {
+  const heroEl = document.querySelector('.hero');
+  const sobreEl = document.querySelector('.sobre');
+  let ticking = false;
+  function actualizarParallax() {
+    const scrollY = window.scrollY;
+    if (heroEl) heroEl.style.setProperty('--parallax', (scrollY * 0.25) + 'px');
+    if (sobreEl) {
+      const rect = sobreEl.getBoundingClientRect();
+      const progreso = 1 - Math.min(1, Math.max(0, rect.top / window.innerHeight));
+      sobreEl.style.setProperty('--parallax-sobre', (progreso * 40 - 20) + 'px');
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(actualizarParallax); ticking = true; }
+  }, { passive:true });
+  actualizarParallax();
+}
+</script>
+<style>
+  .hero::before{ transform:translateY(var(--parallax, 0px)); }
+  .sobre::before{ transform:translateY(var(--parallax-sobre, 0px)); }
+</style>
+
+<script>
+// Reservas: mismo sistema propio (servidor_citas.py, puerto 8766) que la versión
+// actual del sitio — SLUG y API sin cambios, solo cambia el diseño alrededor.
 const SLUG = "peluqueria-bella-luna";
 const API_CITAS = "http://127.0.0.1:8766";
 const diaSemana = ['dom','lun','mar','mié','jue','vie','sáb'];

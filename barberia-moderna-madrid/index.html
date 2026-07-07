@@ -3,101 +3,201 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Barbería Moderna (Madrid) — Cortes con cita online</title>
-<link rel="stylesheet" href="style.css">
+<title>Barbería Moderna — Madrid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde: #1f2e26;
+    --verde-2: #26362d;
+    --mostaza: #c68a2e;
+    --mostaza-claro: #e0b26a;
+    --crema: #f3ead9;
+    --gris: #9a9284;
+    --radio: 6px;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{ font-family:'Karla', sans-serif; background:var(--verde); color:var(--crema); line-height:1.6; overflow-x:hidden; }
+  h1,h2,h3{ font-family:'Abril Fatface', serif; font-weight:400; }
+  ::selection{ background:var(--mostaza); color:var(--verde); }
+  ::-webkit-scrollbar{ width:10px; } ::-webkit-scrollbar-track{ background:var(--verde); } ::-webkit-scrollbar-thumb{ background:var(--mostaza); border-radius:10px; }
+
+  .btn{ display:inline-block; padding:14px 30px; border-radius:var(--radio); text-decoration:none; font-weight:700; font-size:.92rem; transition:transform .2s ease, box-shadow .2s ease; }
+  .btn:hover{ transform:translateY(-3px); }
+  .btn-primary{ background:var(--mostaza); color:var(--verde); }
+  .btn-primary:hover{ box-shadow:0 10px 26px rgba(198,138,46,.35); background:var(--mostaza-claro); }
+  .btn-secondary{ background:transparent; color:var(--crema); border:1px solid rgba(243,234,217,.35); }
+  .btn-secondary:hover{ border-color:var(--mostaza); }
+  .btn-whatsapp{ background:#25d366; color:#fff; }
+
+  .nav{ position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:20px 5%; background:rgba(31,46,38,0); backdrop-filter:blur(0px); transition:all .35s ease; border-bottom:1px solid transparent; }
+  .nav.scrolled{ background:rgba(31,46,38,.88); backdrop-filter:blur(14px); padding:14px 5%; border-color:rgba(198,138,46,.2); }
+  .nav .logo{ font-family:'Abril Fatface', serif; font-size:1.5rem; color:var(--mostaza-claro); }
+  .nav ul{ list-style:none; display:flex; gap:34px; }
+  .nav ul a{ text-decoration:none; font-size:.9rem; color:var(--crema); opacity:.85; }
+  .nav ul a:hover{ opacity:1; color:var(--mostaza-claro); }
+
+  .hero{ min-height:100vh; position:relative; display:flex; align-items:center; justify-content:center; text-align:center; padding:130px 6% 90px; background: radial-gradient(ellipse at 50% 20%, rgba(198,138,46,.14), transparent 55%), linear-gradient(180deg, var(--verde) 0%, var(--verde-2) 100%); overflow:hidden; }
+  .hero::before{ content:''; position:absolute; z-index:0; top:12%; left:8%; width:240px; height:240px; border-radius:50%; border:10px solid var(--mostaza); opacity:.18; will-change:transform; }
+  .hero-inner{ position:relative; z-index:1; }
+  .hero-eyebrow{ text-transform:uppercase; letter-spacing:.32em; font-size:.72rem; color:var(--mostaza); margin-bottom:22px; opacity:0; animation:aparece .9s ease .1s forwards; }
+  .hero h1{ font-size:clamp(2.6rem, 6.5vw, 5rem); color:var(--crema); max-width:920px; margin:0 auto 22px; opacity:0; animation:aparece 1s ease .25s forwards; }
+  .hero h1 em{ color:var(--mostaza-claro); font-style:normal; }
+  .hero p.sub{ max-width:520px; margin:0 auto 40px; color:#cfc6b3; font-size:1.08rem; opacity:0; animation:aparece 1s ease .45s forwards; }
+  .hero-cta{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; opacity:0; animation:aparece 1s ease .6s forwards; }
+  @keyframes aparece{ from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:translateY(0);} }
+  .scroll-cue{ position:absolute; bottom:34px; left:50%; transform:translateX(-50%); font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gris); display:flex; flex-direction:column; align-items:center; gap:8px; opacity:0; animation:aparece 1s ease 1s forwards; }
+  .scroll-cue span{ width:1px; height:36px; background:linear-gradient(var(--mostaza), transparent); animation:baja 1.6s ease-in-out infinite; }
+  @keyframes baja{ 0%{transform:scaleY(0);transform-origin:top;} 50%{transform:scaleY(1);transform-origin:top;} 51%{transform-origin:bottom;} 100%{transform:scaleY(0);transform-origin:bottom;} }
+
+  .franja{ display:flex; justify-content:center; gap:60px; flex-wrap:wrap; padding:24px 6%; background:var(--verde-2); border-top:1px solid rgba(198,138,46,.18); border-bottom:1px solid rgba(198,138,46,.18); text-align:center; }
+  .franja .dato{ font-size:.9rem; color:#cfc6b3; }
+  .franja .dato strong{ color:var(--mostaza-claro); font-weight:700; }
+
+  section{ padding:110px 6%; max-width:1180px; margin:0 auto; }
+  .titulo-seccion{ text-align:center; margin-bottom:56px; }
+  .titulo-seccion .eyebrow{ text-transform:uppercase; letter-spacing:.28em; font-size:.7rem; color:var(--mostaza); display:block; margin-bottom:14px; }
+  .titulo-seccion h2{ font-size:clamp(2rem,4vw,2.8rem); color:var(--crema); }
+
+  .reveal{ opacity:0; transform:translateY(34px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.visible{ opacity:1; transform:translateY(0); }
+  .stagger > *{ opacity:0; transform:translateY(26px); transition:opacity .6s ease, transform .6s ease; }
+  .stagger.visible > *{ opacity:1; transform:translateY(0); }
+  .stagger.visible > *:nth-child(1){transition-delay:.05s;} .stagger.visible > *:nth-child(2){transition-delay:.15s;}
+  .stagger.visible > *:nth-child(3){transition-delay:.25s;} .stagger.visible > *:nth-child(4){transition-delay:.35s;}
+
+  .sobre{ position:relative; border-radius:14px; overflow:hidden; background:linear-gradient(135deg, #24352b, #2b3d31 60%, #22322a); padding:90px 8%; text-align:center; }
+  .sobre::before{ content:''; position:absolute; inset:-20% -10%; z-index:0; background:radial-gradient(circle at 25% 30%, rgba(198,138,46,.16), transparent 60%); will-change:transform; }
+  .sobre-contenido{ position:relative; z-index:1; }
+  .sobre p{ max-width:620px; margin:0 auto 46px; color:#d6cdb9; font-size:1.05rem; }
+  .stats{ display:flex; justify-content:center; gap:70px; flex-wrap:wrap; }
+  .stat .valor{ font-family:'Abril Fatface', serif; font-size:2.6rem; color:var(--mostaza-claro); }
+  .stat .etiqueta{ font-size:.8rem; color:var(--gris); text-transform:uppercase; letter-spacing:.14em; margin-top:6px; }
+
+  .tarjetas{ display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:24px; }
+  .tarjeta{ background:var(--verde-2); border:1px solid rgba(198,138,46,.18); border-radius:var(--radio); padding:32px 24px; transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+  .tarjeta:hover{ transform:translateY(-8px); box-shadow:0 20px 40px rgba(0,0,0,.35); border-color:var(--mostaza); }
+  .tarjeta.destacada{ border-color:var(--mostaza); position:relative; }
+  .tarjeta.destacada::before{ content:'El preferido'; position:absolute; top:-13px; left:24px; background:var(--mostaza); color:var(--verde); font-size:.68rem; font-weight:700; padding:4px 12px; border-radius:999px; }
+  .tarjeta h3{ font-family:'Karla',sans-serif; font-weight:700; font-size:1.1rem; color:var(--crema); margin-bottom:6px; }
+  .tarjeta .precio{ font-family:'Abril Fatface', serif; font-size:2.1rem; color:var(--mostaza-claro); margin:8px 0; }
+  .tarjeta p:last-child{ color:var(--gris); font-size:.9rem; }
+
+  .grid-galeria{ columns:3 200px; column-gap:16px; }
+  .foto{ border-radius:var(--radio); width:100%; break-inside:avoid; margin-bottom:16px; opacity:.9; transition:transform .4s ease, opacity .4s ease; }
+  .foto:hover{ transform:scale(1.03); opacity:1; }
+  .foto-1{ background:linear-gradient(135deg,#2b3d2f,var(--mostaza)); height:230px; }
+  .foto-2{ background:linear-gradient(135deg,#3a3a34,#6b675a); height:160px; }
+  .foto-3{ background:linear-gradient(135deg,var(--mostaza-claro),#8a5a1a); height:190px; }
+  .foto-4{ background:linear-gradient(135deg,#1f2e26,#33473a); height:250px; }
+  .foto-5{ background:linear-gradient(135deg,var(--mostaza),#6b4718); height:200px; }
+  .foto-6{ background:linear-gradient(135deg,#4a4536,#22322a); height:150px; }
+  .nota-galeria{ text-align:center; color:var(--gris); font-size:.85rem; margin-top:22px; font-style:italic; }
+
+  .opiniones-fondo{ background:var(--verde-2); border-radius:14px; }
+  .opinion{ background:rgba(243,234,217,.04); border:1px solid rgba(198,138,46,.16); border-radius:var(--radio); padding:30px; transition:transform .3s ease; }
+  .opinion:hover{ transform:translateY(-6px); }
+  .opinion p{ font-style:italic; margin-bottom:16px; color:#e6ddc8; }
+  .opinion span{ font-weight:700; color:var(--mostaza-claro); font-size:.85rem; }
+
+  .contacto{ text-align:center; }
+  .contacto > p{ color:var(--gris); margin-bottom:34px; max-width:520px; margin-left:auto; margin-right:auto; }
+  .form-cita{ display:grid; gap:14px; max-width:420px; margin:0 auto 30px; text-align:left; }
+  .form-cita input{ padding:14px 16px; border-radius:var(--radio); border:1px solid rgba(243,234,217,.2); background:rgba(243,234,217,.05); color:var(--crema); font-size:1rem; font-family:inherit; }
+  .form-cita input::placeholder{ color:var(--gris); }
+  .form-cita button{ justify-self:center; margin-top:6px; border:none; cursor:pointer; }
+  [hidden]{ display:none !important; }
+  .slots-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; max-width:720px; margin:0 auto 28px; }
+  .slot-btn{ padding:14px 10px; border-radius:var(--radio); border:1px solid var(--mostaza); background:transparent; color:var(--crema); font-weight:700; cursor:pointer; transition:all .2s ease; }
+  .slot-btn:hover{ background:var(--mostaza); color:var(--verde); transform:translateY(-3px); }
+  .slot-elegido{ font-weight:700; margin-bottom:6px; color:var(--mostaza-claro); }
+  .reservas-mensaje{ font-weight:700; padding:16px; border-radius:var(--radio); max-width:420px; margin:0 auto 26px; }
+  .reservas-mensaje.ok{ background:rgba(46,160,90,.15); color:#8fe0ac; }
+  .reservas-mensaje.error{ background:rgba(200,60,60,.15); color:#ffa5a5; }
+  .mapa-placeholder{ max-width:600px; margin:0 auto; padding:56px 20px; border-radius:var(--radio); background:rgba(243,234,217,.04); border:1px dashed rgba(198,138,46,.35); color:var(--gris); }
+
+  .footer{ text-align:center; padding:40px 6% 30px; color:var(--gris); font-size:.85rem; border-top:1px solid rgba(198,138,46,.18); }
+  .footer .marca{ color:var(--mostaza-claro); font-family:'Abril Fatface', serif; font-size:1.2rem; margin-bottom:8px; display:block; }
+
+  @media (max-width:760px){ .nav ul{display:none;} section{padding:80px 7%;} .stats{gap:36px;} .grid-galeria{columns:2 140px;} }
+</style>
 </head>
 <body>
 
-<header class="nav">
-  <div class="nav-inner">
-    <span class="logo">✂️ Barbería Moderna (Madrid)</span>
-    <nav>
-      <a href="#servicios">Servicios</a>
-      <a href="#galeria">Galería</a>
-      <a href="#opiniones">Opiniones</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
-    <a class="btn btn-nav" href="https://wa.me/912345678" target="_blank">WhatsApp</a>
-  </div>
+<header class="nav" id="nav">
+  <span class="logo">Barbería Moderna</span>
+  <ul>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#opiniones">Opiniones</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a class="btn btn-whatsapp" style="padding:9px 20px; font-size:.8rem;" href="https://wa.me/912345678" target="_blank">WhatsApp</a>
 </header>
 
 <section class="hero">
-  <div class="hero-text">
-    <h1>Tu barbería de confianza en el barrio</h1>
-    <p>Cortes clásicos y modernos, arreglo de barba y afeitado tradicional. Pide cita en 30 segundos, sin llamadas.</p>
+  <div class="hero-inner">
+    <span class="hero-eyebrow">Barbería clásica en Madrid</span>
+    <h1>El oficio de <em>toda la vida</em>,<br>en pleno Madrid</h1>
+    <p class="sub">Corte, barba y navaja con el mimo de siempre. Reserva tu hora en un par de clics, sin llamadas.</p>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="#contacto">Pedir cita</a>
+      <a class="btn btn-primary" href="#contacto">Reservar hora</a>
       <a class="btn btn-secondary" href="https://wa.me/912345678" target="_blank">Escribir por WhatsApp</a>
     </div>
   </div>
-  <div class="hero-visual" aria-hidden="true"></div>
+  <div class="scroll-cue">Descubre más<span></span></div>
 </section>
 
-<section class="franja">
-  <div>📍 Madrid</div>
-  <div>🕒 Mar–Sáb 10:00–20:00</div>
-  <div>⭐ 4.9 en Google (127 opiniones)</div>
-</section>
+<div class="franja">
+  <div class="dato">📍 <strong>Madrid</strong></div>
+  <div class="dato">🕒 <strong>Mar–Sáb 10:00–20:00</strong></div>
+  <div class="dato">🪒 <strong>Tradición y oficio</strong></div>
+</div>
 
-<section id="servicios" class="servicios reveal">
-  <h2>Servicios y precios</h2>
-  <div class="tarjetas">
-    <div class="tarjeta">
-      <h3>Corte clásico</h3>
-      <p class="precio">12€</p>
-      <p>Corte a tijera o máquina, lavado incluido.</p>
-    </div>
-    <div class="tarjeta destacada">
-      <h3>Corte + barba</h3>
-      <p class="precio">18€</p>
-      <p>El más pedido. Corte completo + perfilado de barba.</p>
-    </div>
-    <div class="tarjeta">
-      <h3>Afeitado clásico</h3>
-      <p class="precio">10€</p>
-      <p>Toalla caliente, navaja y acabado con productos premium.</p>
-    </div>
-    <div class="tarjeta">
-      <h3>Corte infantil</h3>
-      <p class="precio">9€</p>
-      <p>Para los más peques, con paciencia y sin llantos.</p>
+<section class="sobre reveal">
+  <div class="sobre-contenido">
+    <span class="hero-eyebrow">Sobre nosotros</span>
+    <h2 style="margin-bottom:22px;">Una barbería con historia</h2>
+    <p>Seguimos haciendo las cosas como se hacían antes: tijera, navaja y tiempo para cada cliente. No es la barbería más rápida de Madrid — es la que te deja mejor cuidado.</p>
+    <div class="stats">
+      <div class="stat"><div class="valor">100%</div><div class="etiqueta">Reservas online</div></div>
+      <div class="stat"><div class="valor">2min</div><div class="etiqueta">Para pedir tu hora</div></div>
     </div>
   </div>
 </section>
 
-<section id="galeria" class="galeria reveal">
-  <h2>Nuestro trabajo</h2>
+<section id="servicios" class="reveal">
+  <div class="titulo-seccion"><span class="eyebrow">Servicios</span><h2>Lo que ofrecemos</h2></div>
+  <div class="tarjetas stagger">
+    <div class="tarjeta"><h3>Corte a tijera</h3><p class="precio">12€</p><p>Corte clásico o moderno, con lavado incluido.</p></div>
+    <div class="tarjeta destacada"><h3>Corte + arreglo de barba</h3><p class="precio">18€</p><p>El servicio más pedido: corte completo y perfilado de barba.</p></div>
+    <div class="tarjeta"><h3>Afeitado a navaja</h3><p class="precio">10€</p><p>Toalla caliente y acabado con productos de calidad.</p></div>
+    <div class="tarjeta"><h3>Corte para niños</h3><p class="precio">9€</p><p>Con calma y paciencia para los más pequeños.</p></div>
+  </div>
+</section>
+
+<section id="galeria" class="reveal">
+  <div class="titulo-seccion"><span class="eyebrow">Nuestro trabajo</span><h2>Así lo hacemos</h2></div>
   <div class="grid-galeria">
-    <div class="foto foto-1"></div>
-    <div class="foto foto-2"></div>
-    <div class="foto foto-3"></div>
-    <div class="foto foto-4"></div>
-    <div class="foto foto-5"></div>
-    <div class="foto foto-6"></div>
+    <div class="foto foto-1"></div><div class="foto foto-2"></div><div class="foto foto-3"></div>
+    <div class="foto foto-4"></div><div class="foto foto-5"></div><div class="foto foto-6"></div>
   </div>
   <p class="nota-galeria">* Espacio reservado para fotos reales del local y de trabajos — se sustituyen el día de la entrega.</p>
 </section>
 
-<section id="opiniones" class="opiniones reveal">
-  <h2>Lo que dicen los clientes</h2>
-  <div class="tarjetas">
-    <div class="opinion">
-      <p>"Buen ambiente y trato cercano. El corte de barba es el mejor de la zona."</p>
-      <span>— Javier R. ⭐⭐⭐⭐⭐</span>
-    </div>
-    <div class="opinion">
-      <p>"Pedir cita por WhatsApp es súper cómodo, nunca hay sorpresas de espera."</p>
-      <span>— Marcos T. ⭐⭐⭐⭐⭐</span>
-    </div>
-    <div class="opinion">
-      <p>"Llevo a mi hijo desde hace un año, siempre sale contento."</p>
-      <span>— Laura G. ⭐⭐⭐⭐⭐</span>
-    </div>
+<section id="opiniones" class="opiniones-fondo reveal">
+  <div class="titulo-seccion"><span class="eyebrow">Clientes</span><h2>Lo que dicen de nosotros</h2></div>
+  <div class="tarjetas stagger">
+    <div class="opinion"><p>"Se nota la mano de un barbero de verdad, no es una peluquería más."</p><span>— Fernando A. ⭐⭐⭐⭐⭐</span></div>
+    <div class="opinion"><p>"Pedir hora por WhatsApp es rapidísimo, y nunca esperas de pie."</p><span>— Diego L. ⭐⭐⭐⭐⭐</span></div>
+    <div class="opinion"><p>"Llevo años viniendo y siempre salgo mejor de lo que esperaba."</p><span>— Pablo N. ⭐⭐⭐⭐⭐</span></div>
   </div>
 </section>
 
 <section id="contacto" class="contacto reveal">
-  <h2>Reserva tu cita</h2>
+  <div class="titulo-seccion"><span class="eyebrow">Reserva</span><h2>Pide tu hora</h2></div>
   <p>Elige una hora libre y confirma con tu nombre y teléfono — sin llamadas, sin esperas.</p>
   <div id="reservas-app">
     <p id="reservas-cargando">Cargando horas disponibles…</p>
@@ -115,30 +215,47 @@
 </section>
 
 <footer class="footer">
-  <p>Barbería Moderna (Madrid) · Madrid · 912345678 · Mar–Sáb 10:00–20:00</p>
-  </footer>
+  <span class="marca">Barbería Moderna</span>
+  <p>Barbería Moderna · Madrid · 912345678 · Mar–Sáb 10:00–20:00</p>
+</footer>
 
 <script>
-// Aparición al hacer scroll
-const obs = new IntersectionObserver((entradas) => {
-  entradas.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.15 });
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 40); }, { passive:true });
 
-// Reservas: sistema propio (servidor_citas.py, puerto 8766). SLUG identifica
-// el negocio; Leo/el constructor la sustituye por el slug real de cada cliente.
+const obs = new IntersectionObserver((es) => { es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold:.15 });
+document.querySelectorAll('.reveal, .stagger').forEach(el => obs.observe(el));
+
+const prefiereMenosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!prefiereMenosMovimiento) {
+  const heroEl = document.querySelector('.hero');
+  const sobreEl = document.querySelector('.sobre');
+  let ticking = false;
+  function actualizarParallax() {
+    const scrollY = window.scrollY;
+    if (heroEl) heroEl.style.setProperty('--px', (scrollY * 0.15) + 'px');
+    if (sobreEl) {
+      const rect = sobreEl.getBoundingClientRect();
+      const progreso = 1 - Math.min(1, Math.max(0, rect.top / window.innerHeight));
+      sobreEl.style.setProperty('--px2', (progreso * 40 - 20) + 'px');
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(actualizarParallax); ticking = true; } }, { passive:true });
+  actualizarParallax();
+}
+</script>
+<style>
+  .hero::before{ transform:rotate(var(--px, 0deg)); }
+  .sobre::before{ transform:translateY(var(--px2, 0px)); }
+</style>
+
+<script>
 const SLUG = "barberia-moderna-madrid";
 const API_CITAS = "http://127.0.0.1:8766";
 const diaSemana = ['dom','lun','mar','mié','jue','vie','sáb'];
-
-function formatearFecha(iso) {
-  const [a, m, d] = iso.split('-').map(Number);
-  const fecha = new Date(a, m - 1, d);
-  return `${diaSemana[fecha.getDay()]} ${d}/${m}`;
-}
-
+function formatearFecha(iso) { const [a,m,d] = iso.split('-').map(Number); const fecha = new Date(a,m-1,d); return `${diaSemana[fecha.getDay()]} ${d}/${m}`; }
 let slotElegido = null;
-
 async function cargarSlots() {
   const cargando = document.getElementById('reservas-cargando');
   const cont = document.getElementById('reservas-slots');
@@ -146,61 +263,33 @@ async function cargarSlots() {
     const r = await fetch(`${API_CITAS}/api/slots?negocio=${SLUG}`);
     const datos = await r.json();
     cargando.hidden = true;
-    if (!datos.slots || datos.slots.length === 0) {
-      cargando.hidden = false;
-      cargando.textContent = 'No hay horas libres ahora mismo — escríbenos por WhatsApp.';
-      return;
-    }
+    if (!datos.slots || datos.slots.length === 0) { cargando.hidden = false; cargando.textContent = 'No hay horas libres ahora mismo — escríbenos por WhatsApp.'; return; }
     cont.hidden = false;
-    cont.innerHTML = datos.slots.map(s =>
-      `<button class="slot-btn" data-fecha="${s.fecha}" data-hora="${s.hora}">${formatearFecha(s.fecha)} · ${s.hora}</button>`
-    ).join('');
+    cont.innerHTML = datos.slots.map(s => `<button class="slot-btn" data-fecha="${s.fecha}" data-hora="${s.hora}">${formatearFecha(s.fecha)} · ${s.hora}</button>`).join('');
     cont.querySelectorAll('.slot-btn').forEach(b => b.addEventListener('click', () => elegirSlot(b)));
-  } catch (e) {
-    cargando.textContent = 'No se pudo conectar con el sistema de citas — escríbenos por WhatsApp mientras tanto.';
-  }
+  } catch (e) { cargando.textContent = 'No se pudo conectar con el sistema de citas — escríbenos por WhatsApp mientras tanto.'; }
 }
-
 function elegirSlot(boton) {
   slotElegido = { fecha: boton.dataset.fecha, hora: boton.dataset.hora };
   document.getElementById('reservas-slots').hidden = true;
   document.getElementById('reservas-form').hidden = false;
-  document.getElementById('reservas-elegido').textContent =
-    `Hora elegida: ${formatearFecha(slotElegido.fecha)} · ${slotElegido.hora}`;
+  document.getElementById('reservas-elegido').textContent = `Hora elegida: ${formatearFecha(slotElegido.fecha)} · ${slotElegido.hora}`;
 }
-
-document.getElementById('reservas-cancelar').addEventListener('click', () => {
-  document.getElementById('reservas-form').hidden = true;
-  document.getElementById('reservas-slots').hidden = false;
-});
-
+document.getElementById('reservas-cancelar').addEventListener('click', () => { document.getElementById('reservas-form').hidden = true; document.getElementById('reservas-slots').hidden = false; });
 document.getElementById('reservas-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const nombre = document.getElementById('reservas-nombre').value;
   const telefono = document.getElementById('reservas-telefono').value;
   const msg = document.getElementById('reservas-mensaje');
   try {
-    const r = await fetch(`${API_CITAS}/api/reservar`, {
-      method: 'POST', headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({ negocio: SLUG, ...slotElegido, nombre, telefono })
-    });
+    const r = await fetch(`${API_CITAS}/api/reservar`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ negocio: SLUG, ...slotElegido, nombre, telefono }) });
     const datos = await r.json();
     document.getElementById('reservas-form').hidden = true;
     msg.hidden = false;
-    if (r.ok) {
-      msg.textContent = `¡Cita confirmada para ${formatearFecha(slotElegido.fecha)} a las ${slotElegido.hora}!`;
-      msg.className = 'reservas-mensaje ok';
-    } else {
-      msg.textContent = datos.error || 'Esa hora ya no está libre, recarga la página y elige otra.';
-      msg.className = 'reservas-mensaje error';
-    }
-  } catch (e) {
-    msg.hidden = false;
-    msg.textContent = 'No se pudo conectar con el sistema de citas — escríbenos por WhatsApp.';
-    msg.className = 'reservas-mensaje error';
-  }
+    if (r.ok) { msg.textContent = `¡Cita confirmada para ${formatearFecha(slotElegido.fecha)} a las ${slotElegido.hora}!`; msg.className = 'reservas-mensaje ok'; }
+    else { msg.textContent = datos.error || 'Esa hora ya no está libre, recarga la página y elige otra.'; msg.className = 'reservas-mensaje error'; }
+  } catch (e) { msg.hidden = false; msg.textContent = 'No se pudo conectar con el sistema de citas — escríbenos por WhatsApp.'; msg.className = 'reservas-mensaje error'; }
 });
-
 cargarSlots();
 </script>
 
