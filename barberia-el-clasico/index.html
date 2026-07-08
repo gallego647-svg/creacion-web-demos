@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barbería El Clásico — Bilbao</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --crema: #f4ecdd;
+    --crema-2: #ece0c9;
+    --burdeos: #6e1f2a;
+    --burdeos-osc: #4a141c;
+    --laton: #b6862c;
+    --laton-claro: #d9b45c;
+    --tinta: #2a201b;
+    --gris: #7a6f63;
+    --radio: 3px;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{ font-family:'Inter', sans-serif; background:var(--crema); color:var(--tinta); line-height:1.65; overflow-x:hidden; }
+  h1,h2,h3{ font-family:'Libre Baskerville', serif; font-weight:700; }
+  ::selection{ background:var(--laton); color:var(--burdeos-osc); }
+
+  .btn{ display:inline-block; padding:14px 32px; border-radius:var(--radio); text-decoration:none; font-weight:600; font-size:.92rem; letter-spacing:.03em; transition:transform .2s ease, box-shadow .2s ease; }
+  .btn:hover{ transform:translateY(-3px); }
+  .btn-primary{ background:var(--burdeos); color:var(--crema); }
+  .btn-primary:hover{ box-shadow:0 12px 28px rgba(110,31,42,.3); }
+  .btn-secondary{ background:transparent; color:var(--burdeos); border:1.5px solid var(--burdeos); }
+  .btn-secondary:hover{ background:var(--burdeos); color:var(--crema); }
+  .btn-whatsapp{ background:#25d366; color:#fff; }
+
+  .franja-oro{ height:6px; background:repeating-linear-gradient(135deg, var(--laton), var(--laton) 14px, var(--burdeos) 14px, var(--burdeos) 28px); }
+
+  .nav{ position:fixed; top:6px; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:20px 5%; background:rgba(244,236,221,0); transition:all .35s ease; }
+  .nav.scrolled{ background:rgba(244,236,221,.94); backdrop-filter:blur(10px); padding:14px 5%; box-shadow:0 2px 20px rgba(74,20,28,.08); }
+  .nav .logo{ font-family:'Libre Baskerville', serif; font-size:1.4rem; color:var(--burdeos); }
+  .nav ul{ list-style:none; display:flex; gap:32px; }
+  .nav ul a{ text-decoration:none; font-size:.85rem; letter-spacing:.03em; color:var(--tinta); opacity:.8; }
+  .nav ul a:hover{ opacity:1; color:var(--burdeos); }
+
+  .hero{ min-height:100vh; position:relative; display:flex; align-items:center; justify-content:center; text-align:center; padding:150px 6% 90px; background: radial-gradient(ellipse at 50% 0%, var(--crema-2), var(--crema) 65%); }
+  .hero-eyebrow{ text-transform:uppercase; letter-spacing:.3em; font-size:.72rem; color:var(--laton); font-weight:600; margin-bottom:22px; opacity:0; animation:aparece .9s ease .1s forwards; }
+  .hero h1{ font-size:clamp(2.6rem, 7vw, 4.6rem); color:var(--burdeos-osc); max-width:820px; margin:0 auto 22px; line-height:1.15; font-style:italic; opacity:0; animation:aparece 1s ease .25s forwards; }
+  .hero p.sub{ max-width:520px; margin:0 auto 40px; color:var(--gris); font-size:1.08rem; opacity:0; animation:aparece 1s ease .45s forwards; }
+  .hero-cta{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; opacity:0; animation:aparece 1s ease .6s forwards; }
+  @keyframes aparece{ from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:translateY(0);} }
+
+  .franja{ display:flex; justify-content:center; gap:60px; flex-wrap:wrap; padding:22px 6%; background:var(--burdeos-osc); color:var(--crema-2); text-align:center; }
+  .franja .dato{ font-size:.88rem; }
+  .franja .dato strong{ color:var(--laton-claro); font-weight:600; }
+
+  section{ padding:104px 6%; max-width:1140px; margin:0 auto; }
+  .titulo-seccion{ text-align:center; margin-bottom:54px; }
+  .titulo-seccion .eyebrow{ text-transform:uppercase; letter-spacing:.26em; font-size:.7rem; color:var(--laton); font-weight:600; display:block; margin-bottom:12px; }
+  .titulo-seccion h2{ font-size:clamp(2.1rem,4.5vw,2.9rem); color:var(--burdeos-osc); font-style:italic; }
+
+  .reveal{ opacity:0; transform:translateY(30px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.visible{ opacity:1; transform:translateY(0); }
+  .stagger > *{ opacity:0; transform:translateY(22px); transition:opacity .6s ease, transform .6s ease; }
+  .stagger.visible > *{ opacity:1; transform:translateY(0); }
+  .stagger.visible > *:nth-child(1){transition-delay:.05s;} .stagger.visible > *:nth-child(2){transition-delay:.15s;}
+  .stagger.visible > *:nth-child(3){transition-delay:.25s;} .stagger.visible > *:nth-child(4){transition-delay:.35s;}
+
+  .sobre{ position:relative; text-align:center; }
+  .sobre p{ max-width:600px; margin:0 auto 44px; color:var(--gris); font-size:1.05rem; }
+  .stats{ display:flex; justify-content:center; gap:70px; flex-wrap:wrap; }
+  .stat .valor{ font-family:'Libre Baskerville', serif; font-size:2.6rem; color:var(--burdeos); }
+  .stat .etiqueta{ font-size:.8rem; color:var(--gris); text-transform:uppercase; letter-spacing:.1em; margin-top:6px; }
+
+  .tarjetas{ display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:24px; }
+  .tarjeta{ background:#fff; border:1px solid var(--crema-2); border-radius:var(--radio); padding:32px 24px; transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+  .tarjeta:hover{ transform:translateY(-8px); box-shadow:0 20px 40px rgba(74,20,28,.1); border-color:var(--laton); }
+  .tarjeta.destacada{ border-color:var(--burdeos); position:relative; }
+  .tarjeta.destacada::before{ content:'El preferido'; position:absolute; top:-13px; left:24px; background:var(--burdeos); color:var(--crema); font-size:.66rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; padding:4px 12px; border-radius:999px; }
+  .tarjeta h3{ font-family:'Inter',sans-serif; font-weight:700; font-size:1.05rem; color:var(--tinta); margin-bottom:6px; }
+  .tarjeta .precio{ font-family:'Libre Baskerville', serif; font-size:2rem; color:var(--burdeos); margin:6px 0; }
+  .tarjeta p:last-child{ color:var(--gris); font-size:.9rem; }
+
+  .grid-galeria{ columns:3 200px; column-gap:16px; }
+  .foto{ border-radius:var(--radio); width:100%; break-inside:avoid; margin-bottom:16px; opacity:.92; transition:transform .4s ease, opacity .4s ease; }
+  .foto:hover{ transform:scale(1.03); opacity:1; }
+  .foto-1{ background:linear-gradient(135deg,var(--burdeos),var(--laton)); height:230px; }
+  .foto-2{ background:linear-gradient(135deg,var(--crema-2),#cbb98f); height:160px; }
+  .foto-3{ background:linear-gradient(135deg,var(--laton-claro),var(--burdeos-osc)); height:190px; }
+  .foto-4{ background:linear-gradient(135deg,var(--burdeos-osc),#2a0d12); height:250px; }
+  .foto-5{ background:linear-gradient(135deg,var(--laton),#7a4a12); height:200px; }
+  .foto-6{ background:linear-gradient(135deg,#cbb98f,var(--crema-2)); height:150px; }
+  .nota-galeria{ text-align:center; color:var(--gris); font-size:.85rem; margin-top:22px; font-style:italic; }
+
+  .opiniones-fondo{ background:var(--crema-2); border-radius:8px; }
+  .opinion{ background:#fff; border:1px solid rgba(110,31,42,.1); border-radius:var(--radio); padding:30px; transition:transform .3s ease; }
+  .opinion:hover{ transform:translateY(-6px); }
+  .opinion p{ font-style:italic; margin-bottom:16px; color:#453a32; }
+  .opinion span{ font-weight:600; color:var(--burdeos); font-size:.85rem; }
+
+  .contacto{ text-align:center; }
+  .contacto > p{ color:var(--gris); margin-bottom:34px; max-width:520px; margin-left:auto; margin-right:auto; }
+  .form-cita{ display:grid; gap:14px; max-width:420px; margin:0 auto 30px; text-align:left; }
+  .form-cita input{ padding:14px 16px; border-radius:var(--radio); border:1px solid var(--crema-2); background:#fff; color:var(--tinta); font-size:1rem; font-family:inherit; }
+  .form-cita input::placeholder{ color:var(--gris); }
+  .form-cita button{ justify-self:center; margin-top:6px; border:none; cursor:pointer; }
+  [hidden]{ display:none !important; }
+  .slots-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; max-width:720px; margin:0 auto 28px; }
+  .slot-btn{ padding:14px 10px; border-radius:var(--radio); border:1px solid var(--burdeos); background:transparent; color:var(--burdeos); font-weight:600; cursor:pointer; transition:all .2s ease; }
+  .slot-btn:hover{ background:var(--burdeos); color:var(--crema); transform:translateY(-3px); }
+  .slot-elegido{ font-weight:600; margin-bottom:6px; color:var(--burdeos); }
+  .reservas-mensaje{ font-weight:600; padding:16px; border-radius:var(--radio); max-width:420px; margin:0 auto 26px; }
+  .reservas-mensaje.ok{ background:rgba(46,160,90,.12); color:#2e7d4f; }
+  .reservas-mensaje.error{ background:rgba(200,60,60,.12); color:#a33; }
+  .mapa-placeholder{ max-width:600px; margin:0 auto; padding:56px 20px; border-radius:var(--radio); background:#fff; border:1px dashed var(--laton); color:var(--gris); }
+
+  .footer{ text-align:center; padding:40px 6% 30px; color:var(--crema-2); font-size:.85rem; background:var(--burdeos-osc); }
+  .footer .marca{ color:var(--laton-claro); font-family:'Libre Baskerville', serif; font-size:1.2rem; margin-bottom:8px; display:block; font-style:italic; }
+
+  @media (max-width:760px){ .nav ul{display:none;} section{padding:76px 7%;} .stats{gap:36px;} .grid-galeria{columns:2 140px;} }
+</style>
+</head>
+<body>
+
+<div class="franja-oro"></div>
+<header class="nav" id="nav">
+  <span class="logo">Barbería El Clásico</span>
+  <ul>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#opiniones">Opiniones</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a class="btn btn-whatsapp" style="padding:9px 20px; font-size:.8rem;" href="https://wa.me/34647852913" target="_blank">WhatsApp</a>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="hero-eyebrow">Barbería en Bilbao</span>
+    <h1>El oficio de toda la vida, en el centro de Bilbao</h1>
+    <p class="sub">Corte clásico, barba y afeitado a navaja como se hacía siempre — con cita online para no perder ni un minuto esperando.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#contacto">Pedir cita</a>
+      <a class="btn btn-secondary" href="https://wa.me/34647852913" target="_blank">Escribir por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<div class="franja">
+  <div class="dato">📍 <strong>Bilbao</strong></div>
+  <div class="dato">🕒 <strong>Mar–Sáb 10:00–20:00</strong></div>
+  <div class="dato">✂️ <strong>Navaja, tijera y máquina</strong></div>
+</div>
+
+<section class="sobre reveal">
+  <span class="hero-eyebrow" style="display:block; text-align:center;">Sobre nosotros</span>
+  <h2 style="text-align:center; margin-bottom:22px;">Barbería de siempre, con cita como las de ahora</h2>
+  <p style="text-align:center; margin-left:auto; margin-right:auto;">Toalla caliente, navaja de verdad y ese ritmo pausado que ya no se encuentra en cualquier sitio. Lo único que hemos cambiado es que ya no hace falta llamar para reservar.</p>
+  <div class="stats">
+    <div class="stat"><div class="valor">30+</div><div class="etiqueta">Años de oficio en el barrio</div></div>
+    <div class="stat"><div class="valor">2min</div><div class="etiqueta">Para reservar online</div></div>
+  </div>
+</section>
+
+<section id="servicios" class="reveal">
+  <div class="titulo-seccion"><span class="eyebrow">Servicios</span><h2>Precios de barrio, oficio de maestro</h2></div>
+  <div class="tarjetas stagger">
+    <div class="tarjeta"><h3>Corte clásico</h3><p class="precio">12€</p><p>A tijera o máquina, lavado incluido.</p></div>
+    <div class="tarjeta destacada"><h3>Corte + barba</h3><p class="precio">18€</p><p>El más pedido. Corte completo + perfilado de barba.</p></div>
+    <div class="tarjeta"><h3>Afeitado a navaja</h3><p class="precio">11€</p><p>Toalla caliente y acabado con productos clásicos.</p></div>
+    <div class="tarjeta"><h3>Corte infantil</h3><p class="precio">9€</p><p>Para los más peques, con paciencia y sin llantos.</p></div>
+  </div>
+</section>
+
+<section id="galeria" class="reveal">
+  <div class="titulo-seccion"><span class="eyebrow">Nuestro trabajo</span><h2>Echa un vistazo</h2></div>
+  <div class="grid-galeria">
+    <div class="foto foto-1"></div><div class="foto foto-2"></div><div class="foto foto-3"></div>
+    <div class="foto foto-4"></div><div class="foto foto-5"></div><div class="foto foto-6"></div>
+  </div>
+  <p class="nota-galeria">* Espacio reservado para fotos reales del local y de trabajos — se sustituyen el día de la entrega.</p>
+</section>
+
+<section id="opiniones" class="opiniones-fondo reveal">
+  <div class="titulo-seccion"><span class="eyebrow">Clientes</span><h2>Lo que dicen de nosotros</h2></div>
+  <div class="tarjetas stagger">
+    <div class="opinion"><p>"El sitio de siempre, con la comodidad de reservar por el móvil. Como debe ser."</p><span>— Josu E. ⭐⭐⭐⭐⭐</span></div>
+    <div class="opinion"><p>"El afeitado a navaja no lo hace cualquiera. Aquí sí saben."</p><span>— Mikel A. ⭐⭐⭐⭐⭐</span></div>
+    <div class="opinion"><p>"Trato cercano y corte perfecto siempre. Mi barbería de toda la vida."</p><span>— Xabier L. ⭐⭐⭐⭐⭐</span></div>
+  </div>
+</section>
+
+<section id="contacto" class="contacto reveal">
+  <div class="titulo-seccion"><span class="eyebrow">Reserva</span><h2>Pide tu cita</h2></div>
+  <p>Elige una hora libre y confirma con tu nombre y teléfono — sin llamadas, sin esperas.</p>
+  <div id="reservas-app">
+    <p id="reservas-cargando">Cargando horas disponibles…</p>
+    <div id="reservas-slots" class="slots-grid" hidden></div>
+    <form id="reservas-form" class="form-cita" hidden>
+      <p id="reservas-elegido" class="slot-elegido"></p>
+      <input type="text" id="reservas-nombre" placeholder="Tu nombre" required>
+      <input type="tel" id="reservas-telefono" placeholder="Tu teléfono" required>
+      <button class="btn btn-primary" type="submit">Confirmar cita</button>
+      <button type="button" class="btn btn-secondary" id="reservas-cancelar">Elegir otra hora</button>
+    </form>
+    <p id="reservas-mensaje" class="reservas-mensaje" hidden></p>
+  </div>
+  <div class="mapa-placeholder">Mapa de ubicación (Google Maps embebido en la entrega final)</div>
+</section>
+
+<footer class="footer">
+  <span class="marca">Barbería El Clásico</span>
+  <p>Bilbao · 647 852 913 · Mar–Sáb 10:00–20:00</p>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 40); }, { passive:true });
+
+const obs = new IntersectionObserver((es) => { es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold:.15 });
+document.querySelectorAll('.reveal, .stagger').forEach(el => obs.observe(el));
+</script>
+
+<script>
+const SLUG = "barberia-el-clasico";
+const API_CITAS = "http://127.0.0.1:8766";
+const diaSemana = ['dom','lun','mar','mié','jue','vie','sáb'];
+function formatearFecha(iso) { const [a,m,d] = iso.split('-').map(Number); const fecha = new Date(a,m-1,d); return `${diaSemana[fecha.getDay()]} ${d}/${m}`; }
+let slotElegido = null;
+async function cargarSlots() {
+  const cargando = document.getElementById('reservas-cargando');
+  const cont = document.getElementById('reservas-slots');
+  try {
+    const r = await fetch(`${API_CITAS}/api/slots?negocio=${SLUG}`);
+    const datos = await r.json();
+    cargando.hidden = true;
+    if (!datos.slots || datos.slots.length === 0) { cargando.hidden = false; cargando.textContent = 'No hay horas libres ahora mismo — escríbenos por WhatsApp.'; return; }
+    cont.hidden = false;
+    cont.innerHTML = datos.slots.map(s => `<button class="slot-btn" data-fecha="${s.fecha}" data-hora="${s.hora}">${formatearFecha(s.fecha)} · ${s.hora}</button>`).join('');
+    cont.querySelectorAll('.slot-btn').forEach(b => b.addEventListener('click', () => elegirSlot(b)));
+  } catch (e) { cargando.textContent = 'No se pudo conectar con el sistema de citas — escríbenos por WhatsApp mientras tanto.'; }
+}
+function elegirSlot(boton) {
+  slotElegido = { fecha: boton.dataset.fecha, hora: boton.dataset.hora };
+  document.getElementById('reservas-slots').hidden = true;
+  document.getElementById('reservas-form').hidden = false;
+  document.getElementById('reservas-elegido').textContent = `Hora elegida: ${formatearFecha(slotElegido.fecha)} · ${slotElegido.hora}`;
+}
+document.getElementById('reservas-cancelar').addEventListener('click', () => { document.getElementById('reservas-form').hidden = true; document.getElementById('reservas-slots').hidden = false; });
+document.getElementById('reservas-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const nombre = document.getElementById('reservas-nombre').value;
+  const telefono = document.getElementById('reservas-telefono').value;
+  const msg = document.getElementById('reservas-mensaje');
+  try {
+    const r = await fetch(`${API_CITAS}/api/reservar`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ negocio: SLUG, ...slotElegido, nombre, telefono }) });
+    const datos = await r.json();
+    document.getElementById('reservas-form').hidden = true;
+    msg.hidden = false;
+    if (r.ok) { msg.textContent = `¡Cita confirmada para ${formatearFecha(slotElegido.fecha)} a las ${slotElegido.hora}!`; msg.className = 'reservas-mensaje ok'; }
+    else { msg.textContent = datos.error || 'Esa hora ya no está libre, recarga la página y elige otra.'; msg.className = 'reservas-mensaje error'; }
+  } catch (e) { msg.hidden = false; msg.textContent = 'No se pudo conectar con el sistema de citas — escríbenos por WhatsApp.'; msg.className = 'reservas-mensaje error'; }
+});
+cargarSlots();
+</script>
+
+</body>
+</html>
